@@ -1,0 +1,33 @@
+{
+  "description": "Design-system text/surface token pairs that pass WCAG 2.2 AA on the default Light canvas while failing in Dark or multi-collection Theme x Brand x Surface modes.",
+  "cases": [
+    {
+      "id": "link-on-surface-dark-regression",
+      "thresholdAA": 4.5,
+      "modes": [
+        { "name": "Light (default canvas)", "fg": "#0f62fe", "bg": "#ffffff" },
+        { "name": "Gray 10", "fg": "#0f62fe", "bg": "#f4f4f4" },
+        { "name": "Gray 90 (hidden failure)", "fg": "#0f62fe", "bg": "#262626" },
+        { "name": "Gray 100 (hidden failure)", "fg": "#0f62fe", "bg": "#161616" }
+      ]
+    },
+    {
+      "id": "three-collection-theme-brand-surface",
+      "thresholdAA": 4.5,
+      "modes": [
+        { "name": "Light x Brand A x Base", "fg": "#1e40af", "bg": "#ffffff" },
+        { "name": "Light x Brand B x Raised", "fg": "#9a3412", "bg": "#f8fafc" },
+        { "name": "Dark x Brand A x Base", "fg": "#93c5fd", "bg": "#111827" },
+        { "name": "Dark x Brand B x Raised (hidden failure)", "fg": "#ea580c", "bg": "#27272a" }
+      ]
+    },
+    {
+      "id": "translucent-muted-text-alpha-composite",
+      "thresholdAA": 4.5,
+      "modes": [
+        { "name": "Light (0.65 alpha black on white)", "fg": "#000000a6", "bg": "#ffffff" },
+        { "name": "Dark (0.45 alpha white on charcoal - hidden failure)", "fg": "#ffffff73", "bg": "#1f2937" }
+      ]
+    }
+  ]
+}

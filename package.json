@@ -1,0 +1,25 @@
+{
+  "name": "@clearlinetools/figma-mode-safety-fixtures",
+  "version": "1.0.0",
+  "description": "Reproducible multi-mode WCAG 2.2 contrast & variable-swap failure fixtures for Figma design systems (MIT, zero dependencies).",
+  "type": "module",
+  "main": "src/contrast.mjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "figma",
+    "design-systems",
+    "design-tokens",
+    "wcag",
+    "accessibility",
+    "color-contrast",
+    "dtcg"
+  ],
+  "license": "MIT",
+  "homepage": "https://clearlinetools.github.io/contrast-matrix.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/clearlinetools/figma-mode-safety-fixtures.git"
+  }
+}
