@@ -16,6 +16,10 @@ Ten text and surface pairs across three examples. Compare a design-system change
 
 [Read the JSON inputs](fixtures/multi-mode-contrast.json) · [Download the expected results as CSV](https://clearlinetools.github.io/contrast-examples.csv)
 
+## Try the design variables
+
+[Two practice sets](modes/README.md) include five JSON files. Switch a light surface to dark or compare the same card radius in Light, Dark and Compact. The examples use local variables in new collections, and the worksheets also work without a Figma file.
+
 ## Run locally
 
 Use Node.js 18 or later from the repository root. No installation, Figma account or network access is needed after you download the repository.

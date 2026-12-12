@@ -1,0 +1,58 @@
+{
+  "Text": {
+    "Link": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.058823529411764705,
+          0.3843137254901961,
+          0.996078431372549
+        ],
+        "alpha": 1,
+        "hex": "#0F62FE"
+      }
+    },
+    "Muted": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 0.45098039215686275,
+        "hex": "#FFFFFF"
+      }
+    }
+  },
+  "Surface": {
+    "Link": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.14901960784313725,
+          0.14901960784313725,
+          0.14901960784313725
+        ],
+        "alpha": 1,
+        "hex": "#262626"
+      }
+    },
+    "Muted": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.12156862745098039,
+          0.1607843137254902,
+          0.21568627450980393
+        ],
+        "alpha": 1,
+        "hex": "#1F2937"
+      }
+    }
+  }
+}
