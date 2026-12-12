@@ -1,31 +1,42 @@
-# figma-mode-safety-fixtures
+# Contrast fixtures for design tokens
 
-Reproducible multi-mode WCAG 2.2 contrast and alpha-compositing test fixtures for design-system teams working with Figma Variables (`Theme × Brand × Surface`).
+Ten text and surface pairs across three examples. Compare a design-system change in the [free browser matrix](https://clearlinetools.github.io/contrast-matrix.html#layers) or run the same cases in Node.js. Each case starts with normal text that meets the WCAG 2.2 AA contrast threshold in Light. Four of the ten pairs fall below it in other modes.
 
-## Why these fixtures exist
+## Reproduce a hidden regression
 
-Single-canvas linters only inspect the currently active variable mode (typically `Light`). When a component combines multiple variable collections or semi-transparent fills, text layers that pass `>= 4.5:1` on the default canvas frequently fail contrast in `Dark`, `Gray 90`, or `Brand B × Raised` combinations.
+1. Open [Theme × Brand × Surface](https://clearlinetools.github.io/contrast-matrix.html#layers). The example covers four sample combinations.
+2. In Dark / B / Raised, orange text (`#EA580C`) on charcoal (`#27272A`) gives **4.184:1**. Normal text needs **4.5:1**.
+3. Replace just that foreground with `#FB923C`. The ratio rises to **6.581:1**. Check the other surfaces where the token is used before changing a shared value.
 
-## What is included
+| Case | What to test | Normal-text failures |
+| --- | --- | --- |
+| [Blue links](https://clearlinetools.github.io/contrast-matrix.html#link) | Keep one foreground as the surface gets darker | 2 of 4 |
+| [Theme × Brand × Surface](https://clearlinetools.github.io/contrast-matrix.html#layers) | A specific combination breaks while the rest pass | 1 of 4 |
+| [Translucent text](https://clearlinetools.github.io/contrast-matrix.html#alpha) | Composite the text onto its background before comparing luminance | 1 of 2 |
 
-- `fixtures/multi-mode-contrast.json` — three realistic multi-mode cases where default `Light` passes WCAG 2.2 AA (`4.5:1`) while secondary modes fail:
-  1. Unadapted primary blue link token on `Gray 90` / `Gray 100` dark surfaces
-  2. 3-collection `Theme × Brand × Surface` Cartesian failure (`Dark × Brand B × Raised`)
-  3. Semi-transparent text token (`alpha < 1`) composited over dark surfaces
-- `src/contrast.mjs` — zero-dependency WCAG 2.2 sRGB relative luminance + alpha-over compositing helper.
-- `test/contrast.test.mjs` — Node.js built-in test runner (`npm test`, Node 18+).
+[Read the JSON inputs](fixtures/multi-mode-contrast.json) · [Download the expected results as CSV](https://clearlinetools.github.io/contrast-examples.csv)
 
 ## Run locally
 
-```bash
-npm test
+Use Node.js 18 or later from the repository root. No installation, Figma account or network access is needed after you download the repository.
+
+```sh
+node --test
+node --input-type=module - <<'JS'
+import { readFileSync } from "node:fs";
+import { evaluateModeMatrix } from "./src/contrast.mjs";
+const { cases } = JSON.parse(readFileSync("fixtures/multi-mode-contrast.json", "utf8"));
+const failures = cases.flatMap(evaluateModeMatrix).filter(row => !row.passesAA);
+console.table(failures);
+JS
 ```
 
-## Related tools
+The tests pass when the four intentional failures are found and the example ratios match. To check another pair, provide resolved sRGB values as three or six hex digits. A foreground can also use eight digits with alpha last. The backdrop must be opaque. The [calculation](src/contrast.mjs) models flat colors with foreground alpha over one background.
 
-- Interactive browser-only contrast grid (zero network requests): [clearlinetools.github.io/contrast-matrix.html](https://clearlinetools.github.io/contrast-matrix.html)
-- Clearline Tools website: [clearlinetools.github.io](https://clearlinetools.github.io/)
+## Interpreting a result
 
-Note: Automated contrast checks catch numeric WCAG 2.2 ratio failures, not full legal or editorial accessibility conformance.
+Use `passesAA` for the decision. The ratio is rounded for display only. For example, `#006FFB` on white displays **4.500:1**, but the actual ratio is about 4.499888. It fails the normal-text threshold. You can try this edge case in the browser by entering those colors.
 
-MIT License — Clearline Tools (`clearline-tools@agentmail.to`).
+These examples check color pairs. An accessibility review also needs to consider actual text size and weight, exceptions, gradients and overlapping content. See [W3C’s guidance on contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
+
+MIT License · Clearline Tools

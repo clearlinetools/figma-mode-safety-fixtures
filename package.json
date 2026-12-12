@@ -1,7 +1,7 @@
 {
   "name": "@clearlinetools/figma-mode-safety-fixtures",
   "version": "1.0.0",
-  "description": "Reproducible multi-mode WCAG 2.2 contrast & variable-swap failure fixtures for Figma design systems (MIT, zero dependencies).",
+  "description": "Reproducible multi-mode WCAG 2.2 contrast and alpha-compositing fixtures for Figma design systems (MIT, zero dependencies).",
   "type": "module",
   "main": "src/contrast.mjs",
   "scripts": {

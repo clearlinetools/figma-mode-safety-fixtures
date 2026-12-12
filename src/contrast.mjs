@@ -4,9 +4,11 @@
  */
 
 export function parseHex(hex) {
-  const clean = String(hex).trim().replace(/^#/, "");
-  if (clean.length !== 6 && clean.length !== 8) {
-    throw new Error(`Expected 6- or 8-digit hex color, got: ${hex}`);
+  if (typeof hex !== "string") throw new TypeError("Expected a hex color");
+  let clean = hex.trim().replace(/^#/, "");
+  if (/^[0-9a-f]{3}$/i.test(clean)) clean = [...clean].map(digit => digit + digit).join("");
+  if (!/^[0-9a-f]{6}([0-9a-f]{2})?$/i.test(clean)) {
+    throw new Error("Expected 3, 6 or 8 hex digits");
   }
   const r = parseInt(clean.slice(0, 2), 16) / 255;
   const g = parseInt(clean.slice(2, 4), 16) / 255;
@@ -35,6 +37,7 @@ export function relativeLuminance({ r, g, b }) {
 
 export function contrastRatio(fgHex, bgHex) {
   const bg = parseHex(bgHex);
+  if (bg.a !== 1) throw new Error("Composite the background onto an opaque surface first");
   const fg = compositeOver(parseHex(fgHex), bg);
   const l1 = relativeLuminance(fg);
   const l2 = relativeLuminance(bg);
